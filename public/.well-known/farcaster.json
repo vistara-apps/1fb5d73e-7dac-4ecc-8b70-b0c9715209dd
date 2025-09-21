@@ -1,0 +1,30 @@
+{
+  "accountAssociation": {
+    "header": "",
+    "payload": "",
+    "signature": ""
+  },
+  "frame": {
+    "version": "1",
+    "name": "HairSavvy AI",
+    "subtitle": "Built with Zara",
+    "description": "HairSavvy AI is a Base Mini App built with Zara.",
+    "iconUrl": "https://0co.to/images/zara-2.png",
+    "homeUrl": "https://1fb5d73e7dac4ecc8b70b0c9715209dd-btkz.vercel.app",
+    "splashImageUrl": "https://1fb5d73e7dac4ecc8b70b0c9715209dd-btkz.vercel.app/splash.png",
+    "splashBackgroundColor": "#000000",
+    "heroImageUrl": "https://1fb5d73e7dac4ecc8b70b0c9715209dd-btkz.vercel.app/image.png",
+    "tagline": "HairSavvy AI",
+    "screenshotUrls": [
+      "https://1fb5d73e7dac4ecc8b70b0c9715209dd-btkz.vercel.app/screenshot.png",
+      "https://1fb5d73e7dac4ecc8b70b0c9715209dd-btkz.vercel.app/screenshot.png"
+    ],
+    "primaryCategory": "social",
+    "tags": [
+      "base",
+      "miniapp",
+      "onchainkit"
+    ],
+    "webhookUrl": "https://1fb5d73e7dac4ecc8b70b0c9715209dd-btkz.vercel.app/api/webhook"
+  }
+}
