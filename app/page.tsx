@@ -7,21 +7,29 @@ import { OnboardingFlow } from '../components/OnboardingFlow';
 import { HairCareDashboard } from '../components/HairCareDashboard';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
 
-export default function Home() {
-  const { context } = useMiniKit();
+export default function HomePage() {
+  const { user, isConnected } = useMiniKit();
   const [isOnboarded, setIsOnboarded] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     // Check if user has completed onboarding
-    const onboardingStatus = localStorage.getItem('hairsavvy-onboarded');
-    setIsOnboarded(!!onboardingStatus);
-    setIsLoading(false);
+    const checkOnboardingStatus = () => {
+      if (typeof window !== 'undefined') {
+        const onboardingComplete = localStorage.getItem('hairsavvy_onboarded');
+        setIsOnboarded(!!onboardingComplete);
+      }
+      setIsLoading(false);
+    };
+
+    checkOnboardingStatus();
   }, []);
 
   const handleOnboardingComplete = () => {
-    localStorage.setItem('hairsavvy-onboarded', 'true');
     setIsOnboarded(true);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('hairsavvy_onboarded', 'true');
+    }
   };
 
   if (isLoading) {

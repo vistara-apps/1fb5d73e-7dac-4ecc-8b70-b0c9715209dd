@@ -48,30 +48,46 @@ a {
   }
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.3s cubic-bezier(0.22, 0.00, 0.36, 1.00);
+/* Custom component styles */
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.animate-slide-up {
-  animation: slideUp 0.3s cubic-bezier(0.22, 0.00, 0.36, 1.00);
+.card-interactive {
+  transition: all 0.2s cubic-bezier(0.22, 0.00, 0.36, 1.00);
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px hsla(0, 0%, 0%, 0.12);
 }
 
-@keyframes slideUp {
-  from {
-    transform: translateY(20px);
-    opacity: 0;
-  }
-  to {
-    transform: translateY(0);
-    opacity: 1;
-  }
+.protocol-step {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.protocol-step::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent);
+  border-radius: 50%;
+}
+
+.forbidden-item {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.forbidden-item::before {
+  content: '⚠️';
+  position: absolute;
+  left: 0;
+  top: 0;
 }

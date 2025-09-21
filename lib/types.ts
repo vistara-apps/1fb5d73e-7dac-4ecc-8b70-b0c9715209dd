@@ -1,14 +1,18 @@
 export interface User {
   userId: string;
-  hairType: 'fine' | 'medium' | 'thick' | 'curly' | 'coily';
+  hairType: 'fine' | 'medium' | 'thick' | 'coarse';
   treatmentType: 'chemical' | 'heat' | 'keratin' | 'japanese' | 'brazilian';
+  preferences: string[];
+  purchaseHistory: Purchase[];
+  onboardingData?: OnboardingData;
+}
+
+export interface OnboardingData {
   treatmentDate: string;
   concerns: string[];
-  preferences: {
-    budgetRange: 'low' | 'medium' | 'high';
-    timeCommitment: 'minimal' | 'moderate' | 'extensive';
-  };
-  purchaseHistory: Purchase[];
+  hairLength: 'short' | 'medium' | 'long';
+  previousTreatments: string[];
+  currentProducts: string[];
 }
 
 export interface HairCarePlan {
@@ -36,18 +40,18 @@ export interface ForbiddenAction {
   action: string;
   reason: string;
   severity: 'critical' | 'high' | 'medium';
-  duration: string;
+  timeframe: string;
 }
 
 export interface Product {
   productId: string;
   name: string;
   description: string;
-  price: number;
-  affiliateLink?: string;
+  affiliateLink: string;
   compatibleTreatments: string[];
-  category: 'shampoo' | 'conditioner' | 'treatment' | 'styling' | 'protection';
+  price: number;
   rating: number;
+  category: 'shampoo' | 'conditioner' | 'treatment' | 'styling' | 'protection';
 }
 
 export interface ProductRecommendation {
@@ -58,25 +62,23 @@ export interface ProductRecommendation {
 }
 
 export interface TrimAdvice {
-  recommendedFrequency: string;
-  nextTrimDate: string;
+  recommendedDate: string;
+  reason: string;
   signs: string[];
-  tips: string[];
 }
 
 export interface Purchase {
   id: string;
-  type: 'plan' | 'recommendation' | 'consultation';
+  type: 'personalized_plan' | 'product_recommendation' | 'expert_qa';
   amount: number;
   date: string;
   status: 'completed' | 'pending' | 'failed';
 }
 
-export interface OnboardingData {
-  hairType: User['hairType'];
-  treatmentType: User['treatmentType'];
-  treatmentDate: string;
-  concerns: string[];
-  budgetRange: User['preferences']['budgetRange'];
-  timeCommitment: User['preferences']['timeCommitment'];
+export interface AIResponse {
+  protocolSteps: ProtocolStep[];
+  forbiddenList: ForbiddenAction[];
+  productRecommendations: ProductRecommendation[];
+  trimAdvice: TrimAdvice;
+  personalizedTips: string[];
 }
