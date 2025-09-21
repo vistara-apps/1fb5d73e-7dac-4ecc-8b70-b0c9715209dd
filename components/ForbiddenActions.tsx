@@ -30,7 +30,7 @@ export function ForbiddenActions({ actions, daysSinceTreatment }: ForbiddenActio
 
   const isActionStillRelevant = (action: ForbiddenAction) => {
     // Parse duration to check if still applicable
-    const duration = action.duration.toLowerCase();
+    const duration = action.timeframe.toLowerCase();
     if (duration.includes('week')) {
       const weeks = parseInt(duration.match(/\d+/)?.[0] || '1');
       return daysSinceTreatment <= weeks * 7;
@@ -89,7 +89,7 @@ export function ForbiddenActions({ actions, daysSinceTreatment }: ForbiddenActio
                       {action.severity}
                     </span>
                     <span className="text-xs text-textSecondary">
-                      {action.duration}
+                      {action.timeframe}
                     </span>
                   </div>
                 </div>

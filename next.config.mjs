@@ -9,6 +9,8 @@ const nextConfig = {
     NEXT_PUBLIC_ONCHAINKIT_API_KEY: process.env.NEXT_PUBLIC_ONCHAINKIT_API_KEY,
     OPENAI_API_KEY: process.env.OPENAI_API_KEY,
   },
+  // Disable static generation for Base Mini App with wallet functionality
+  output: 'standalone',
 }
 
 export default nextConfig
