@@ -8,11 +8,15 @@ export interface User {
 }
 
 export interface OnboardingData {
+  treatmentType: 'chemical' | 'heat' | 'keratin' | 'japanese' | 'brazilian';
   treatmentDate: string;
+  hairType: 'fine' | 'medium' | 'thick' | 'coarse';
   concerns: string[];
   hairLength: 'short' | 'medium' | 'long';
   previousTreatments: string[];
   currentProducts: string[];
+  budgetRange?: string;
+  timeCommitment?: string;
 }
 
 export interface HairCarePlan {

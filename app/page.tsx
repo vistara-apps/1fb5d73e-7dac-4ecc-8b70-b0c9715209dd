@@ -1,14 +1,14 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { useMiniKit } from '@coinbase/minikit';
+import { useAccount } from 'wagmi';
 import { AppShell } from '../components/AppShell';
 import { OnboardingFlow } from '../components/OnboardingFlow';
 import { HairCareDashboard } from '../components/HairCareDashboard';
 import { LoadingSpinner } from '../components/ui/LoadingSpinner';
 
 export default function HomePage() {
-  const { user, isConnected } = useMiniKit();
+  const { address, isConnected } = useAccount();
   const [isOnboarded, setIsOnboarded] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
